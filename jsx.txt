@@ -1,0 +1,26 @@
+// Projects.jsx (React)
+import React, { useEffect, useState, useMemo } from 'react';
+
+export default function Projects() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetch('/api/projects').then(res => res.json()).then(setData);
+  }, []);
+
+  const projectCards = useMemo(
+    () =>
+      data.map(p => (
+        <div key={p.id} className="card m-3">
+          <img src={p.image} className="card-img-top" alt={p.title} />
+          <div className="card-body">
+            <h5 className="card-title">{p.title}</h5>
+            <p className="card-text">{p.description}</p>
+          </div>
+        </div>
+      )),
+    [data]
+  );
+
+  return <div className="d-flex flex-wrap justify-content-center">{projectCards}</div>;
+}

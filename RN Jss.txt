@@ -1,0 +1,12 @@
+// server.js (Node + Express)
+const express = require('express');
+const app = express();
+const projects = require('./data/projects.json');
+
+app.get('/api/projects', (req, res) => {
+  // Simulate fast caching + compression
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json(projects);
+});
+
+app.listen(5000, () => console.log('API running on port 5000'));
